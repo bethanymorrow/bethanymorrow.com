@@ -36,6 +36,13 @@ body {
 	line-height: 1;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+}
+
+main {
+	flex: 1;
 }
 
 ol, ul {
@@ -378,9 +385,7 @@ ul li ul li {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.card_description_small,
-	.card_toggle,
-	.card_toggle_icon svg {
+	.card_description_small, .card_toggle, .card_toggle_icon svg {
 		transition: none;
 	}
 }
@@ -408,29 +413,35 @@ ul li ul li {
 /* footer */
 
 footer {
-	height: 2.8em;
+	height: auto;
+	min-height: 2.8em;
 	width: 100%;
 	background-color: #3d219f;
-	position: absolute;
-	bottom: 0;
+	position: static;
 	display: flex;
-	flex-direction: row;
 	justify-content: center;
+	align-items: center;
 }
 
 footer p {
 	font-size: 0.8em;
-	padding: 1.4em 2.8em;
+	padding: 1.2em 1em;
 	color: #f0eee9;
+	text-align: center;
+	line-height: 1.4em;
+}
+
+footer span {
+	display: inline-block;
 }
 
 
 /* main page */
 
 .intro {
-	padding-top: 25vh;
-	min-height: 66vh;
-	max-height: 100%;
+	box-sizing: border-box;
+	min-height: calc(100vh - 4.4em);
+	padding: 26vh 0 0;
 	margin-top: 4.5em;
 	line-height: 1.5em;
 }
@@ -575,7 +586,7 @@ h1 {
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
-	padding: 3em 0 6em 0;
+	padding: 3em 0;
 }
 
 .getintouch_text span {
@@ -1076,6 +1087,11 @@ h1 {
 }
 
 @media only screen and (max-width: 680px) {	
+	.intro {
+		min-height: calc(100vh - 3.4em);
+		margin-top: 3.5em;
+	}
+	
 	.about {
 		display: block;
 		margin-bottom: 0;
@@ -1133,5 +1149,60 @@ h1 {
 
 	h1 {
 		font-size: 2.6em;
+	}
+
+/* Mobile overrides */
+
+	.casestudies_projects {
+		box-sizing: border-box;
+		width: 100%;
+		padding: 1.5em 1em 3em;
+		gap: 1.5em;
+	}
+
+	.casestudies_projects > div {
+		width: 100%;
+	}
+
+	.card_text .card_eyebrow, .card_text .card_description {
+		font-size: 0.89em;
+	}
+
+	.card_title {
+		font-size: 1.4em;
+	}
+
+	.morework_projects {
+		padding: 1.5em 1em 3em;
+		gap: 1.5em;
+	}
+
+	.services {
+		padding-left: 1em;
+		padding-right: 1em;
+		gap: 1.5em;
+		font-size: 0.89em;
+	}
+
+	.services_footer {
+		padding-bottom: 3em;
+		gap: 1.5em;
+		font-size: 0.89em;
+	}
+
+	.me {
+		width: calc(100% - 2em);
+		margin-top: -0.5em;
+	}
+
+	.about_text {
+		padding-bottom: 3em;
+		font-size: 0.89em;
+	}
+
+	.getintouch_text {
+		padding-top: 1.5em;
+		padding-bottom: 1.5em;
+		font-size: 0.89em;
 	}
 }
